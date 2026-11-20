@@ -1,0 +1,248 @@
+/* ---------- opening a section: zoom in and dim the desk ---------- */
+/* the extra class names make this rule win over the phone layout rule in Diary.css */
+.stage .book.is-open.is-focus {
+  transform: translateX(calc(var(--W) * -0.5 * var(--zoom, 1))) scale(var(--zoom, 1));
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(8, 14, 30, 0.2), rgba(8, 14, 30, 0.78));
+  transition: opacity 0.8s;
+}
+.stage.is-focus .scrim { opacity: 1; pointer-events: auto; cursor: pointer; }
+
+/* the left page fades back so the open page is the focus */
+.cover__back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(14, 22, 40, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.book.is-focus .cover__back::after { opacity: 1; }
+/* clicking the faded left page counts as clicking the dimmed desk (goes back) */
+.book.is-focus { pointer-events: none; }
+.book.is-focus .page { pointer-events: auto; }
+.book.is-focus .page { box-shadow: 0 0 0 1px rgba(23, 41, 74, 0.15), 0 24px 60px rgba(5, 10, 24, 0.6); }
+
+/* ---------- page turn ---------- */
+.turn {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  animation: turn 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.turn--back { transform-origin: right center; animation-name: turn-back; }
+@keyframes turn {
+  from { transform: perspective(1400px) rotateY(-95deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes turn-back {
+  from { transform: perspective(1400px) rotateY(95deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ---------- shared bits ---------- */
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 250ms);
+}
+
+.kicker {
+  margin: 0 0 0.9em;
+  color: var(--ochre-dark);
+  font: 600 0.72em var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* page numbers and flip buttons */
+.flip { display: flex; align-items: center; gap: 0.7em; color: #4a5a77; font: 500 0.85em var(--font-body); }
+.flip button {
+  width: 2.1em;
+  height: 2.1em;
+  border: 1px solid rgba(23, 41, 74, 0.3);
+  border-radius: 50%;
+  color: var(--navy);
+  font-size: 1.1em;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s;
+}
+.flip button:hover:not(:disabled) { background: var(--navy); color: var(--cream); }
+.flip button:disabled { opacity: 0.3; cursor: default; }
+
+/* section tabs on the page edge */
+.tabs {
+  position: absolute;
+  left: 100%;
+  top: 0.8em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  margin-left: -2px;
+}
+.tabs button {
+  writing-mode: vertical-rl;
+  padding: 0.65em 0.4em;
+  border-radius: 0 6px 6px 0;
+  background: var(--blue);
+  color: #fff;
+  font: 600 0.72em var(--font-body);
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.25);
+  opacity: 0.85;
+  transform: translateX(-0.3em);
+  transition: transform 0.25s, opacity 0.25s;
+  animation: rise 0.5s both;
+  animation-delay: calc(var(--c) * 70ms + 500ms);
+}
+.tabs button:hover { opacity: 1; transform: translateX(0.2em); }
+.tabs button.is-on { opacity: 1; transform: translateX(0.2em); background: var(--ochre); color: var(--ink); }
+
+/* ---------- sheet content ---------- */
+.lead { margin: 0; font-size: 1.04em; line-height: 1.6; }
+
+.stats { display: flex; gap: 1em; margin-top: 1.4em; }
+.stat { flex: 1; padding-top: 0.6em; border-top: 2px solid var(--navy); }
+.stat b { display: block; color: var(--navy); font: 600 1.9em/1 var(--font-display); white-space: nowrap; }
+.stat span { color: #4a5a77; font-size: 0.85em; }
+
+.group { margin-top: 0.6em; margin-bottom: 1em; }
+.group h3, .highlight h3, .feature h3 { margin: 0; color: var(--navy); font: 600 1.45em/1.1 var(--font-display); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.5em; }
+.chip {
+  padding: 0.3em 0.8em;
+  border: 1.5px solid var(--blue);
+  border-radius: 2em;
+  background: rgba(47, 93, 138, 0.1);
+  font-size: 0.88em;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.chip:hover { transform: translateY(-3px); background: var(--blue); color: #fff; }
+
+.rows { list-style: none; margin: 1em 0 0; padding: 0; }
+.rows li { display: flex; gap: 1em; padding: 0.5em 0; border-top: 1px solid rgba(23, 41, 74, 0.2); }
+.rows span { min-width: 5.5em; color: var(--ochre-dark); font: 600 1em var(--font-display); }
+.rows b { display: block; font: 600 1.1em var(--font-display); }
+.rows small { color: #4a5a77; font-size: 0.85em; }
+
+.timeline { list-style: none; margin: 1.2em 0 0; padding: 0 0 0 1.8em; position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.35em;
+  top: 0.4em;
+  bottom: 0.4em;
+  width: 2px;
+  background: var(--navy);
+  transform-origin: top;
+  animation: grow 1.8s 0.3s ease-out both;
+}
+@keyframes grow { from { transform: scaleY(0); } }
+.timeline li { position: relative; margin-bottom: 0.8em; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.75em;
+  top: 0.35em;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--ochre-dark);
+}
+.timeline h3 { margin: 0; color: var(--navy); font: 600 1.25em/1.1 var(--font-display); }
+.timeline p { margin: 0.1em 0 0; font-size: 0.9em; line-height: 1.35; }
+.timeline__when { display: block; color: var(--ochre-dark); font: 600 0.72em var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.highlight { margin-bottom: 1.2em; padding-left: 0.9em; border-left: 2px solid var(--ochre); }
+.highlight h3 { font-size: 1.25em; line-height: 1.15; }
+.highlight p { margin: 0.25em 0 0; font-size: 0.95em; line-height: 1.5; }
+
+.certs { list-style: none; margin: 0; padding: 0; }
+.certs li { padding: 0.3em 0; border-bottom: 1px solid rgba(23, 41, 74, 0.15); }
+.certs b { display: block; font: 600 1em var(--font-display); }
+.certs small { color: #4a5a77; font-size: 0.8em; }
+
+.feature {
+  display: block;
+  padding: 0.8em 1em;
+  border: 1px solid rgba(23, 41, 74, 0.25);
+  background: rgba(255, 255, 255, 0.35);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.feature:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(20, 30, 50, 0.2); }
+.feature h3 { font-size: 1.3em; }
+.feature p { margin: 0.2em 0 0; font-size: 0.95em; }
+.feature u { display: inline-block; margin-top: 0.7em; color: var(--blue); font-weight: 700; }
+
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em 1.2em; margin-top: 1.4em; }
+.pin {
+  position: relative;
+  margin: 0;
+  padding: 0.5em 0.5em 0.7em;
+  background: #fffaf0;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.3), 0 8px 14px rgba(20, 30, 50, 0.22);
+  rotate: calc(var(--r) * 1deg);
+  transition: rotate 0.3s, translate 0.3s;
+}
+.pin::before {
+  content: "";
+  position: absolute;
+  top: -0.45em;
+  left: 50%;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: -0.4em;
+  border-radius: 50%;
+  background: var(--ochre);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+.pin:hover { rotate: 0deg; translate: 0 -3px; }
+.pin__photo { height: 5.6em; background: radial-gradient(ellipse at 50% 40%, #d9d0bd, #a99c84); }
+.pin figcaption { padding-top: 0.5em; }
+.pin b { display: block; font: 600 1.1em var(--font-display); }
+.pin span { color: var(--ochre-dark); font: 500 0.95em var(--font-hand); }
+
+.contact { list-style: none; margin: 1.5em 0 0; padding: 0; }
+.contact li { padding: 0.8em 0; border-bottom: 1px solid rgba(23, 41, 74, 0.2); }
+.contact span { display: block; color: var(--ochre-dark); font-size: 0.8em; }
+.contact b { font: 600 1.35em var(--font-display); word-break: break-word; }
+.contact a { color: var(--navy); text-decoration: none; }
+.contact a:hover b { color: var(--blue); }
+
+/* ---------- phones: tabs go in a row under the page ---------- */
+@media (max-width: 700px) {
+  .tabs {
+    left: 0;
+    top: 100%;
+    width: 100%;
+    margin: 0.9em 0 0;
+    flex-direction: row;
+    gap: 0.3em;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex: none;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    padding: 0.55em 0.9em;
+    font-size: 0.82em;
+    border-radius: 0 0 6px 6px;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn, .rise, .timeline::before, .tabs button { animation: none; }
+  .scrim, .cover__back::after { transition-duration: 0.01s; }
+}

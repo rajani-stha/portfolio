@@ -1,0 +1,23 @@
+.desk {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2f55;
+}
+
+.desk__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* soft light in the middle, darker edges */
+.desk__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(5, 12, 28, 0.45) 100%);
+}

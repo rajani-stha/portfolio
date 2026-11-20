@@ -1,0 +1,50 @@
+/* Design tokens: one place to change colours and fonts for the whole site */
+:root {
+  --navy: #17294a;
+  --navy-deep: #0f1d38;
+  --blue: #2f5d8a;
+  --powder: #c9d8ea;
+  --ochre: #d99a3d;
+  --ochre-dark: #a8671a;
+  --cream: #f4ecdc;
+  --ink: #14213a;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Karla", "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--navy);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--ochre);
+  outline-offset: 4px;
+}

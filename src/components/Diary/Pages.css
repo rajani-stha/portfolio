@@ -1,0 +1,170 @@
+/* content of the two inside pages */
+.sheet {
+  position: absolute;
+  inset: 0;
+  padding: 2em 2.2em 2em 3em;
+}
+
+/* the thin margin line down the left of each page */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.2em;
+  width: 1px;
+  background: rgba(23, 41, 74, 0.2);
+}
+
+.sheet__title {
+  margin: 0 0 0.35em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid rgba(23, 41, 74, 0.25);
+  color: var(--navy);
+  font: 600 2.4em/1.05 var(--font-display);
+}
+
+.sheet__text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08em;
+  line-height: 1.65;
+}
+
+.sheet__foot {
+  position: absolute;
+  left: 3em;
+  right: 2em;
+  bottom: 1.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.pn {
+  color: var(--ochre-dark);
+  font: 500 0.9em var(--font-display);
+}
+
+.only-phone { display: none; }
+
+/* ---------- left page ---------- */
+.polaroid {
+  position: relative;
+  width: 8.5em;
+  margin: 0 0 1em 0.6em;
+  padding: 0.6em 0.6em 1.8em;
+  background: #fffaf0;
+  transform: rotate(-1deg);
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.3), 0 8px 14px rgba(20, 30, 50, 0.22);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--navy);
+}
+.polaroid span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4em;
+  text-align: center;
+  font: 500 1em var(--font-hand);
+}
+
+.now {
+  margin-top: 1.3em;
+  padding-left: 0.9em;
+  border-left: 3px solid var(--navy);
+}
+.now small {
+  color: #4a5a77;
+  font: 500 0.78em var(--font-body);
+  letter-spacing: 0.04em;
+}
+.now__words {
+  position: relative;
+  height: 1.7em;
+  color: var(--navy);
+  font: 700 1.7em/1.2 var(--font-hand);
+}
+/* the three phrases fade in and out one after another */
+.now__words span {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  animation: cycle 9s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 3s);
+}
+@keyframes cycle {
+  0% { opacity: 0; transform: translateY(0.5em); }
+  6%, 28% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-0.5em); }
+}
+
+/* ---------- contents page ---------- */
+.toc { list-style: none; margin: 1.2em 0 0; padding: 0; }
+.toc li { height: 3.4em; }
+.book.is-open .toc li {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 450ms);
+}
+
+.toc__item {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  font: 600 1.55em/1.2 var(--font-display);
+  color: var(--navy);
+  transition: color 0.2s;
+}
+.toc__item:hover,
+.toc__item:focus-visible { color: var(--blue); }
+
+/* a thin ochre underline slides in under the title */
+.toc__text {
+  background: linear-gradient(var(--ochre), var(--ochre)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.3s;
+}
+.toc__item:hover .toc__text,
+.toc__item:focus-visible .toc__text { background-size: 100% 2px; }
+
+/* the small line appears only on hover / focus */
+.toc__hint {
+  display: block;
+  max-height: 0;
+  margin-top: 0.25em;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--ochre-dark);
+  font: 500 0.75em/1.1 var(--font-hand);
+  transition: max-height 0.3s, opacity 0.3s;
+}
+.toc__item:hover .toc__hint,
+.toc__item:focus-visible .toc__hint { max-height: 1.6em; opacity: 1; }
+
+/* touch screens have no hover, so the line is always shown there */
+@media (hover: none) {
+  .toc__hint { max-height: 1.6em; opacity: 1; }
+}
+
+.toc__dots { flex: 1; margin: 0 0.4em; border-bottom: 2px dotted rgba(23, 41, 74, 0.35); }
+.toc__page { color: var(--ochre-dark); font: 500 0.62em var(--font-body); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.8em); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+  .only-phone { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book.is-open .toc li, .now__words span { animation: none; }
+  .now__words span:first-child { opacity: 1; }
+}

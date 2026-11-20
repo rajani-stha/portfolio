@@ -1,0 +1,9 @@
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none; /* clicks pass straight through */
+  background: url("../../assets/grain.png");
+  background-size: 256px 256px;
+  opacity: 0.2; /* subtle. Raise toward 0.5 for more grain */
+}
