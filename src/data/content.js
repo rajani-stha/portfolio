@@ -121,7 +121,7 @@ export const SECTIONS = {
       title: "Get in touch",
       kind: "contact",
       items: [
-        ["Email", "stharajani910@gmail.com", "mailto:stharajani910@gmail.com"],
+        ["Email", "rajani.65shrestha@gmail.com", "mailto:rajani.65shrestha@gmail.com"],
         // ["Phone", "+977-9814140455", "tel:+9779814140455"],
         ["Location", "Bharatpur, Chitwan, Nepal", null],
       ],
